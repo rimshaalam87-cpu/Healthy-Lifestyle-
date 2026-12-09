@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four-week Meal Plan and Shopping List</title>
+<style>
+:root{--navy:#172554;--blue:#3156a6;--pale:#edf2ff;--line:#dbe3f0;--ink:#1e293b;--muted:#64748b;--green:#e7f4ec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#f5f7fb;color:var(--ink);font:16px/1.55 Arial,sans-serif}
+main{max-width:1050px;margin:auto;padding:22px}
+header{text-align:center;padding:22px 0 12px}
+h1{color:var(--navy);font-size:clamp(28px,4vw,40px);margin:0}
+.subtitle{color:var(--muted);margin:8px auto 0;max-width:680px}
+.site-nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;margin:10px 0 22px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px rgba(20,35,65,.08)}
+.site-nav a{padding:9px 14px;border-radius:999px;background:var(--pale);color:#243b72;text-decoration:none;font-size:14px;font-weight:800}
+.site-nav a[aria-current=page]{background:var(--navy);color:white}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 5px 18px rgba(20,35,65,.04)}
+.card h2{color:var(--navy);margin:0 0 8px}
+.intro{color:var(--muted);margin:0}
+.week-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.week-nav a{background:#f1f5f9;border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:var(--blue);font-weight:700;text-decoration:none;font-size:13px}
+.meal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.meal{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfdff;min-height:105px}
+.meal h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
+.meal p{margin:0;color:var(--muted);font-size:14px}
+.shopping-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.shopping-category{border:1px solid var(--line);border-radius:12px;padding:14px}
+.shopping-category h3{font-size:15px;margin:0 0 10px;color:var(--navy)}
+.shopping-category label{display:block;padding:5px 0;color:#475569}
+.shopping-category input{margin-right:8px;accent-color:#3156a6}
+.note{background:#f1f5f9;border-left:4px solid #94a3b8;padding:12px 14px;border-radius:8px;color:#475569;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+@media(max-width:650px){main{padding:12px}.card{padding:16px}.meal-grid,.shopping-list{grid-template-columns:1fr}.site-nav a{font-size:12px;padding:8px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1>Four-week Meal Plan and Shopping List</h1>
+  <p class="subtitle">A dedicated space to organise your meals and shopping for all four weeks.</p>
+</header>
+<nav class="site-nav" aria-label="Main website navigation">
+  <a href="index.html">Daily Workout Plan</a>
+  <a href="meal-plan.html" aria-current="page">Four-week Meal Plan and Shopping List</a>
+</nav>
+<section class="card">
+  <h2>Your four-week meal planner</h2>
+  <p class="intro">Use the week links to jump to each plan. Meal slots are ready for your preferred foods and portions.</p>
+  <nav class="week-nav" aria-label="Meal plan weeks">
+    <a href="#meal-week-one">Week One</a><a href="#meal-week-two">Week Two</a>
+    <a href="#meal-week-three">Week Three</a><a href="#meal-week-four">Week Four</a>
+  </nav>
+</section>
+
+<section class="card" id="meal-week-one">
+  <h2>Week One</h2>
+  <p class="intro">Add your meals for this week in the spaces below.</p>
+  <div class="meal-grid">
+    <div class="meal"><h3>Monday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Tuesday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Wednesday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Thursday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Friday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Saturday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Sunday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="meal-week-two">
+  <h2>Week Two</h2>
+  <p class="intro">Add your meals for this week in the spaces below.</p>
+  <div class="meal-grid">
+    <div class="meal"><h3>Monday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Tuesday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Wednesday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Thursday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Friday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Saturday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Sunday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="meal-week-three">
+  <h2>Week Three</h2>
+  <p class="intro">Add your meals for this week in the spaces below.</p>
+  <div class="meal-grid">
+    <div class="meal"><h3>Monday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Tuesday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Wednesday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Thursday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Friday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Saturday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Sunday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="meal-week-four">
+  <h2>Week Four</h2>
+  <p class="intro">Add your meals for this week in the spaces below.</p>
+  <div class="meal-grid">
+    <div class="meal"><h3>Monday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Tuesday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Wednesday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Thursday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Friday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Saturday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+    <div class="meal"><h3>Sunday</h3>
+      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    </div>
+  </div>
+</section>
+
+
+<section class="card" id="dairy-coconut">
+  <h2>Dairy &amp; coconut category</h2>
+  <p class="intro">Food options, suggested daily intake, nutritional category and their benefits.</p>
+  <div style="overflow-x:auto;margin-top:16px">
+    <table style="width:100%;border-collapse:collapse;min-width:720px;font-size:14px">
+      <thead>
+        <tr style="background:#edf2ff;color:#172554;text-align:left">
+          <th style="padding:12px;border:1px solid #dbe3f0">Food name</th>
+          <th style="padding:12px;border:1px solid #dbe3f0">Daily intake</th>
+          <th style="padding:12px;border:1px solid #dbe3f0">Nutritional category</th>
+          <th style="padding:12px;border:1px solid #dbe3f0">Reason / Benefits</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td style="padding:12px;border:1px solid #dbe3f0">Plain Greek yoghurt</td>
+          <td style="padding:12px;border:1px solid #dbe3f0">100–150 g</td>
+          <td style="padding:12px;border:1px solid #dbe3f0">Protein, calcium</td>
+          <td style="padding:12px;border:1px solid #dbe3f0">Supports protein intake, bone health and gut health (if live cultures are present).</td>
+        </tr>
+        <tr style="background:#fbfdff">
+          <td style="padding:12px;border:1px solid #dbe3f0">Homemade curd (dahi)</td>
+          <td style="padding:12px;border:1px solid #dbe3f0">100–150 g</td>
+          <td style="padding:12px;border:1px solid #dbe3f0">Protein, calcium, probiotics</td>
+          <td style="padding:12px;border:1px solid #dbe3f0">Supports digestion and provides beneficial live cultures.</td>
+        </tr>
+        <tr>
+          <td style="padding:12px;border:1px solid #dbe3f0">Coconut milk</td>
+          <td style="padding:12px;border:1px solid #dbe3f0">50–100 ml</td>
+          <td style="padding:12px;border:1px solid #dbe3f0">Healthy fats</td>
+          <td style="padding:12px;border:1px solid #dbe3f0">Contains fats, including saturated fats. Low in protein.</td>
+        </tr>
+        <tr style="background:#fbfdff">
+          <td style="padding:12px;border:1px solid #dbe3f0">Raw coconut</td>
+          <td style="padding:12px;border:1px solid #dbe3f0">15–20 g</td>
+          <td style="padding:12px;border:1px solid #dbe3f0">Healthy fats, fibre</td>
+          <td style="padding:12px;border:1px solid #dbe3f0">Provides dietary fibre, manganese and copper.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<p class="note">This page is a meal-planning template. The actual meals and quantities can be filled in once you share your food preferences, dietary requirements and budget.</p>
+<footer>Daily Fitness &amp; Wellness</footer>
+</main>
+</body>
+</html>
