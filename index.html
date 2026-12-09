@@ -1,216 +1,982 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Four-week Meal Plan and Shopping List</title>
+<meta name="theme-color" content="#f8dce5">
+<title>Monday Workout | PCOS Fitness</title>
 <style>
-:root{--navy:#172554;--blue:#3156a6;--pale:#edf2ff;--line:#dbe3f0;--ink:#1e293b;--muted:#64748b;--green:#e7f4ec}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:#f5f7fb;color:var(--ink);font:16px/1.55 Arial,sans-serif}
-main{max-width:1050px;margin:auto;padding:22px}
-header{text-align:center;padding:22px 0 12px}
-h1{color:var(--navy);font-size:clamp(28px,4vw,40px);margin:0}
-.subtitle{color:var(--muted);margin:8px auto 0;max-width:680px}
-.site-nav{position:sticky;top:0;z-index:20;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px;margin:10px 0 22px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:14px;box-shadow:0 5px 18px rgba(20,35,65,.08)}
-.site-nav a{padding:9px 14px;border-radius:999px;background:var(--pale);color:#243b72;text-decoration:none;font-size:14px;font-weight:800}
-.site-nav a[aria-current=page]{background:var(--navy);color:white}
-.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0;box-shadow:0 5px 18px rgba(20,35,65,.04)}
-.card h2{color:var(--navy);margin:0 0 8px}
-.intro{color:var(--muted);margin:0}
-.week-nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-.week-nav a{background:#f1f5f9;border:1px solid var(--line);padding:7px 12px;border-radius:999px;color:var(--blue);font-weight:700;text-decoration:none;font-size:13px}
-.meal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
-.meal{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfdff;min-height:105px}
-.meal h3{margin:0 0 8px;font-size:15px;color:var(--navy)}
-.meal p{margin:0;color:var(--muted);font-size:14px}
-.shopping-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
-.shopping-category{border:1px solid var(--line);border-radius:12px;padding:14px}
-.shopping-category h3{font-size:15px;margin:0 0 10px;color:var(--navy)}
-.shopping-category label{display:block;padding:5px 0;color:#475569}
-.shopping-category input{margin-right:8px;accent-color:#3156a6}
-.note{background:#f1f5f9;border-left:4px solid #94a3b8;padding:12px 14px;border-radius:8px;color:#475569;font-size:14px}
-footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
-@media(max-width:650px){main{padding:12px}.card{padding:16px}.meal-grid,.shopping-list{grid-template-columns:1fr}.site-nav a{font-size:12px;padding:8px 10px}}
+:root{--ink:#351d2a;--muted:#806b76;--pink:#f7d9e3;--rose:#c83264;--cream:#fffaf7;--line:#f0dce3;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(145deg,#fff8f4,#fcebf0);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:760px;margin:auto;padding:22px 16px 50px}
+header{text-align:center;padding:26px 12px 20px}header h1{font-family:Georgia,serif;font-size:clamp(30px,7vw,46px);margin:0 0 8px}header p{color:var(--muted);margin:0}
+.card{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 8px 25px #7c3a5510}
+h2{font-size:20px;margin:0 0 14px}.timer{text-align:center}.clock{font-size:clamp(48px,13vw,70px);font-weight:800;letter-spacing:2px;font-variant-numeric:tabular-nums;margin:6px 0}
+.timer-fields{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.timer-fields label{font-size:13px;color:var(--muted)}input{display:block;width:86px;margin-top:5px;padding:10px;border:1px solid var(--line);border-radius:10px;text-align:center;font:inherit;color:var(--ink);background:#fff}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:14px}button{border:0;border-radius:12px;padding:11px 18px;font:600 15px system-ui;cursor:pointer}button:focus-visible,input:focus-visible{outline:3px solid #d85b85;outline-offset:2px}.primary{background:var(--rose);color:#fff}.soft{background:var(--pink);color:#8e2449}.status{color:var(--muted);font-size:13px;margin-top:8px}
+.rounds{display:flex;gap:8px}.round{flex:1;background:#f8edf1;color:var(--ink)}.round.active{background:var(--rose);color:#fff}.bar{height:8px;background:#f4e6eb;border-radius:99px;overflow:hidden;margin:13px 0}.bar>div{height:100%;width:0;background:var(--rose);transition:width .2s}
+.exercise{display:grid;grid-template-columns:82px 1fr auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.demo{height:74px;border-radius:14px;background:#fff0f4;display:grid;place-items:center;overflow:hidden}
+.demo .exercise-gif{width:100%;height:100%;object-fit:contain;border-radius:14px}.demo .body{stroke:#9d3159;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.demo .limb{transform-box:fill-box;transform-origin:center;animation:move 1s ease-in-out infinite alternate}
+@keyframes move{from{transform:rotate(-13deg) translateY(1px)}to{transform:rotate(13deg) translateY(-2px)}}
+.exercise h3{font-size:15px;margin:0 0 3px}.exercise p{font-size:13px;color:var(--muted);margin:0}.count{font-weight:750;color:#9d3159;white-space:nowrap}
+.completion{text-align:center;font-weight:700;color:#9d3159;margin-top:12px}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+@media(max-width:420px){.exercise{grid-template-columns:66px 1fr auto;gap:9px}.demo{height:66px}.demo .exercise-gif{width:100%}.exercise h3{font-size:14px}}
+
+
+.day-card { margin-top: 18px; }
+.day-card h2 { margin-bottom: 10px; }
+.day-note { color: var(--muted); font-size: 13px; line-height: 1.5; margin: 0 0 8px; }
+.exercise-list { margin-top: 4px; }
+.hiit-note { margin-top: 14px; padding: 12px; border-radius: 12px; background: #fff0f4; color: var(--ink); font-size: 13px; line-height: 1.55; }
+.rest-day { text-align: center; }
+.rest-label { margin: 8px 0 4px; font-size: 16px; font-weight: 700; color: #9d3159; }
+
+
+.rounds-reference { margin: 8px 0 14px; }
+.rounds-reference-image { display: block; width: 100%; height: auto; border-radius: 12px; }
+
 </style>
+
+<style>
+/* Separate HIIT training block */
+.hiit-training{margin:34px 0;padding:26px;background:#172554;color:#f8fafc;border:3px solid #a78bfa;border-radius:22px;box-shadow:0 12px 30px rgba(23,37,84,.16)}
+.hiit-heading{text-align:center;max-width:850px;margin:0 auto 22px}
+.hiit-kicker{letter-spacing:.18em;font-size:11px;font-weight:800;color:#c4b5fd;margin:0 0 8px}
+.hiit-heading h2{color:#fff;font-size:clamp(22px,3vw,30px);margin:0 0 12px}
+.hiit-highlight{margin:0 auto 14px}
+.hiit-highlight strong{display:inline-block;padding:8px 24px;border:2px solid #fbbf24;border-radius:8px;background:#fef3c7;color:#422006;letter-spacing:.18em;font-size:17px}
+.hiit-intro{color:#e0e7ff;line-height:1.55;margin:0}
+.hiit-round-controls{max-width:620px;margin:0 auto 24px;padding:18px;background:#26376a;border:1px solid #6474a8;border-radius:16px;text-align:center}
+.hiit-round-buttons{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.hiit-round{border:1px solid #a5b4fc;background:#fff;color:#24315f;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+.hiit-round.active{background:#fbbf24;color:#422006;border-color:#fbbf24}
+.hiit-progress{height:9px;background:#465783;border-radius:99px;overflow:hidden;margin:16px 0 9px}
+#hiitProgress{height:100%;width:0;background:#fbbf24;transition:width .2s}
+.hiit-status{color:#e0e7ff;margin:0 0 12px;font-size:14px}
+.hiit-complete{border:0;border-radius:10px;padding:11px 20px;background:#fbbf24;color:#422006;font-weight:800;cursor:pointer}
+.hiit-complete:disabled{opacity:.6;cursor:default}
+.hiit-finish{color:#fde68a;font-weight:700;margin:12px 0 0}
+.hiit-exercise-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.hiit-exercise{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;background:#fff;color:#172554;border-radius:14px;text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.12)}
+.hiit-demo{width:100%;height:150px;background:#f1f5f9;border-radius:10px;display:grid;place-items:center;overflow:hidden}
+.hiit-demo img{width:100%;height:100%;object-fit:contain}
+.hiit-exercise-name{font-weight:800;font-size:15px}
+.hiit-exercise-number{font-size:11px;color:#64748b}
+.hiit-footnote{text-align:center;color:#c7d2fe;font-size:13px;margin:18px 0 0}
+@media(max-width:700px){.hiit-exercise-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hiit-demo{height:125px}}
+@media(max-width:420px){.hiit-exercise-grid{grid-template-columns:1fr}.hiit-demo{height:175px}.hiit-training{padding:16px}}
+</style>
+
+
+<style>
+.week-three-four-day{padding:16px 0;border-bottom:1px solid var(--line)}
+.week-three-four-day:last-child{border-bottom:0}
+.week-three-four-day>h3{margin:0 0 6px}
+.rest-day-highlight{margin:10px -12px;padding:16px 12px;background:#e7efff;border:1px solid #b9cdf7;border-radius:14px}
+.rest-day-highlight .rest-label{display:inline-block;margin:4px 0 0;padding:6px 12px;border-radius:999px;background:#c7d8ff;color:#18356b;font-weight:800}
+.week-three-four-day .exercise-list{margin-top:12px}
+.week-three-four-day .hiit-note{margin-top:12px}
+</style>
+
+
+<style>
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+.week-nav{position:sticky;top:0;z-index:50;display:flex;gap:9px;justify-content:center;flex-wrap:wrap;padding:12px;margin:10px 0 18px;background:rgba(255,255,255,.96);border:1px solid #dbe3f0;border-radius:14px;box-shadow:0 5px 18px rgba(20,35,65,.10);backdrop-filter:blur(8px)}
+.week-nav a{display:inline-block;padding:9px 14px;border-radius:999px;background:#edf2ff;color:#243b72;text-decoration:none;font-size:14px;font-weight:800;white-space:nowrap}
+.week-nav a:hover,.week-nav a:focus{background:#dbeafe;outline:2px solid #8199d4;outline-offset:2px}
+.hiit-jump-link{color:#3156a6;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;font-weight:800}
+.hiit-jump-link:hover{color:#172554}
+#week-one,#week-two,#week-three,#week-four,#hiit-training{scroll-margin-top:100px}
+@media(max-width:520px){.week-nav{gap:6px;padding:9px}.week-nav a{font-size:12px;padding:8px 10px}}
+</style>
+
 </head>
 <body>
 <main>
-<header>
-  <h1>Four-week Meal Plan and Shopping List</h1>
-  <p class="subtitle">A dedicated space to organise your meals and shopping for all four weeks.</p>
-</header>
-<nav class="site-nav" aria-label="Main website navigation">
-  <a href="index.html">Daily Workout Plan</a>
-  <a href="meal-plan.html" aria-current="page">Four-week Meal Plan and Shopping List</a>
+<header><h1>Daily workout plan</h1></header>
+
+<nav class="week-nav site-nav" aria-label="Main website navigation">
+  <a href="index.html" aria-current="page">Daily Workout Plan</a>
+  <a href="meal-plan.html">Four-week Meal Plan and Shopping List</a>
+  <span class="nav-divider" aria-hidden="true"></span>
+  <a href="#week-one">Week One</a>
+  <a href="#week-two">Week Two</a>
+  <a href="#hiit-training">HIIT Training</a>
+  <a href="#week-three">Week Three</a>
+  <a href="#week-four">Week Four</a>
 </nav>
-<section class="card">
-  <h2>Your four-week meal planner</h2>
-  <p class="intro">Use the week links to jump to each plan. Meal slots are ready for your preferred foods and portions.</p>
-  <nav class="week-nav" aria-label="Meal plan weeks">
-    <a href="#meal-week-one">Week One</a><a href="#meal-week-two">Week Two</a>
-    <a href="#meal-week-three">Week Three</a><a href="#meal-week-four">Week Four</a>
-  </nav>
+
+<section class="card timer" aria-label="Workout countdown timer">
+<h2>⏱ Workout timer</h2>
+<div class="clock" id="clock" aria-live="off">01:00</div>
+<div class="timer-fields">
+<label>Minutes<input id="mins" type="number" min="0" max="999" value="1"></label>
+<label>Seconds<input id="secs" type="number" min="0" max="59" value="0"></label>
+</div>
+<div class="actions"><button class="primary" id="start">▶ Start</button><button class="soft" id="reset">↻ Reset</button></div>
+<div class="status" id="status" aria-live="polite">Set your time, then press Start.</div>
 </section>
 
-<section class="card" id="meal-week-one">
-  <h2>Week One</h2>
-  <p class="intro">Add your meals for this week in the spaces below.</p>
-  <div class="meal-grid">
-    <div class="meal"><h3>Monday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
-    </div>
-    <div class="meal"><h3>Tuesday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
-    </div>
-    <div class="meal"><h3>Wednesday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
-    </div>
-    <div class="meal"><h3>Thursday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
-    </div>
-    <div class="meal"><h3>Friday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
-    </div>
-    <div class="meal"><h3>Saturday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
-    </div>
-    <div class="meal"><h3>Sunday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
-    </div>
+<section class="card" id="week-one" aria-label="Week One workout plan">
+<h2>Monday workout</h2>
+<div class="rounds" aria-label="Choose round">
+<button class="round active" data-round="1">Round 1</button><button class="round" data-round="2">Round 2</button><button class="round" data-round="3">Round 3</button>
+</div>
+<div class="bar"><div id="progress"></div></div>
+<div class="status" id="roundStatus">Round 1 of 3 · 0 of 9 exercises checked</div>
+<div id="exercises">
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Mountain climbers" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div><div><h3>Mountain climbers</h3><p>Alternate knees toward chest</p></div><div class="count">10 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Burpees" loading="lazy" src="https://media.self.com/photos/5943fddc4e4e9b6122499b42/master/w_1600%2Cc_limit/burpees6.gif"></div><div><h3>Burpees</h3><p>Squat, step or jump back, return and stand</p></div><div class="count">10 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Jumping jacks" loading="lazy" src="https://media.giphy.com/media/ckMk3RKUK29lziaspI/giphy.gif"></div><div><h3>Jumping jacks</h3><p>Open and close arms and legs</p></div><div class="count">10 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Squats" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div><div><h3>Squats</h3><p>Lower hips with knees tracking toes</p></div><div class="count">25 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Russian twists" loading="lazy" src="https://hips.hearstapps.com/hmg-prod.s3.amazonaws.com/images/766/fitgif-friday-weighted-russian-twist-slider-thumbnail-override-1515520081.gif"></div><div><h3>Russian twists</h3><p>Rotate your torso gently side to side</p></div><div class="count">10 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Push-ups" loading="lazy" src="https://media.self.com/photos/59a6e77a912f8b75cea00753/master/w_1600%2Cc_limit/13.gif"></div><div><h3>Push-ups</h3><p>Keep your body aligned; knees-down option</p></div><div class="count">20 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Crunches" loading="lazy" src="https://i.pinimg.com/originals/04/f6/55/04f655fb65fb4ddb839c37d09bfffe9a.gif"></div><div><h3>Crunches</h3><p>Lift shoulders gently; avoid pulling your neck</p></div><div class="count">15 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Leg lifts" loading="lazy" src="https://media.giphy.com/media/chzDPBVVEynCIYS2H9/giphy.gif"></div><div><h3>Leg lifts</h3><p>Lie on your back and lift legs with control</p></div><div class="count">15 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Curls" loading="lazy" src="https://media.giphy.com/media/kQSU8kXqbPhLj8ddtK/giphy.gif"></div><div><h3>Curls</h3><p>Bend elbows to lift weights or water bottles</p></div><div class="count">10 reps</div></div>
+</div>
+<div class="actions"><button class="primary" id="complete">Complete round 1</button></div>
+<div class="completion" id="finish"></div>
+</section>
+
+
+<section class="card day-card" aria-label="Tuesday workout">
+  <h2>Tuesday</h2>
+  <div class="exercise">
+    <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: brisk walking" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+    <div><h3>Walk</h3><p>Walk at a comfortable, steady pace</p></div>
+    <div class="count">25 min</div>
+  </div>
+  <div class="exercise">
+    <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: cycling on an exercise bike" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+    <div><h3>Bike</h3><p>Or choose cycling at a comfortable pace</p></div>
+    <div class="count">25 min</div>
   </div>
 </section>
 
-<section class="card" id="meal-week-two">
+<section class="card day-card" aria-label="Wednesday workout">
+  <h2>Wednesday</h2>
+  <div class="rounds" aria-label="Choose Wednesday round">
+    <button class="round active" data-wed-round="1" type="button">Round 1</button>
+    <button class="round" data-wed-round="2" type="button">Round 2</button>
+    <button class="round" data-wed-round="3" type="button">Round 3</button>
+  </div>
+  <div class="bar"><div id="wedProgress"></div></div>
+  <div class="status" id="wedRoundStatus">Round 1 of 3 · 0 of 3 rounds completed</div>
+  <div class="actions"><button class="primary" id="wedComplete" type="button">Complete round 1</button></div>
+  <div class="completion" id="wedFinish"></div>
+  <p class="day-note">Complete the exercises below. The same real-person GIF demonstrations are used as in Monday's routine.</p>
+  <div class="exercise-list">
+    <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Mountain climbers" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div><div><h3>Mountain climbers</h3><p>Alternate knees toward chest</p></div><div class="count">10 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Burpees" loading="lazy" src="https://media.self.com/photos/5943fddc4e4e9b6122499b42/master/w_1600%2Cc_limit/burpees6.gif"></div><div><h3>Burpees</h3><p>Squat, step or jump back, return and stand</p></div><div class="count">10 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Jumping jacks" loading="lazy" src="https://media.giphy.com/media/ckMk3RKUK29lziaspI/giphy.gif"></div><div><h3>Jumping jacks</h3><p>Open and close arms and legs</p></div><div class="count">10 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Squats" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div><div><h3>Squats</h3><p>Lower hips with knees tracking toes</p></div><div class="count">25 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Russian twists" loading="lazy" src="https://hips.hearstapps.com/hmg-prod.s3.amazonaws.com/images/766/fitgif-friday-weighted-russian-twist-slider-thumbnail-override-1515520081.gif"></div><div><h3>Russian twists</h3><p>Rotate your torso gently side to side</p></div><div class="count">10 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Push-ups" loading="lazy" src="https://media.self.com/photos/59a6e77a912f8b75cea00753/master/w_1600%2Cc_limit/13.gif"></div><div><h3>Push-ups</h3><p>Keep your body aligned; knees-down option</p></div><div class="count">20 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Crunches" loading="lazy" src="https://i.pinimg.com/originals/04/f6/55/04f655fb65fb4ddb839c37d09bfffe9a.gif"></div><div><h3>Crunches</h3><p>Lift shoulders gently; avoid pulling your neck</p></div><div class="count">15 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Leg lifts" loading="lazy" src="https://media.giphy.com/media/chzDPBVVEynCIYS2H9/giphy.gif"></div><div><h3>Leg lifts</h3><p>Lie on your back and lift legs with control</p></div><div class="count">15 reps</div></div>
+<div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Curls" loading="lazy" src="https://media.giphy.com/media/kQSU8kXqbPhLj8ddtK/giphy.gif"></div><div><h3>Curls</h3><p>Bend elbows to lift weights or water bottles</p></div><div class="count">10 reps</div></div>
+  </div>
+  <div class="hiit-note"><strong><a class="hiit-jump-link" href="#hiit-training">HIIT alternative</a>:</strong> Do each exercise for 20 seconds, followed by a 10-second rest. Repeat the full cycle three times.</div>
+</section>
+
+<section class="card day-card rest-day" aria-label="Thursday rest day">
+  <h2>Thursday</h2>
+  <p class="rest-label">Rest day</p>
+</section>
+
+<section class="card day-card" aria-label="Friday workout">
+  <h2>Friday</h2>
+  <div class="exercise">
+    <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: brisk walking" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+    <div><h3>Walk</h3><p>Walk at a comfortable, steady pace</p></div>
+    <div class="count">25 min</div>
+  </div>
+  <div class="exercise">
+    <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: cycling on an exercise bike" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+    <div><h3>Bike</h3><p>Or choose cycling at a comfortable pace</p></div>
+    <div class="count">25 min</div>
+  </div>
+</section>
+
+
+<section class="card day-card" aria-label="Saturday workout">
+  <h2>Saturday</h2>
+  <div class="rounds" aria-label="Choose Saturday round">
+    <button class="round active" data-sat-round="1" type="button">Round 1</button>
+    <button class="round" data-sat-round="2" type="button">Round 2</button>
+    <button class="round" data-sat-round="3" type="button">Round 3</button>
+  </div>
+  <div class="bar"><div id="satProgress"></div></div>
+  <div class="status" id="satRoundStatus">Round 1 of 3 · 0 of 3 rounds completed</div>
+  <div class="actions"><button class="primary" id="satComplete" type="button">Complete round 1</button></div>
+  <div class="completion" id="satFinish"></div>
+  <p class="day-note">Complete all 9 exercises in each round. After finishing a round, click <strong>Complete Round</strong> to move to the next one.</p>
+  <div class="exercise-list">
+    <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Mountain climbers" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div><div><h3>Mountain climbers</h3><p>Alternate knees toward chest</p></div><div class="count">10 reps</div></div><div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Burpees" loading="lazy" src="https://media.self.com/photos/5943fddc4e4e9b6122499b42/master/w_1600%2Cc_limit/burpees6.gif"></div><div><h3>Burpees</h3><p>Squat, step or jump back, return and stand</p></div><div class="count">10 reps</div></div><div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Jumping jacks" loading="lazy" src="https://media.giphy.com/media/ckMk3RKUK29lziaspI/giphy.gif"></div><div><h3>Jumping jacks</h3><p>Open and close arms and legs</p></div><div class="count">10 reps</div></div><div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Squats" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div><div><h3>Squats</h3><p>Lower hips with knees tracking toes</p></div><div class="count">25 reps</div></div><div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Russian twists" loading="lazy" src="https://hips.hearstapps.com/hmg-prod.s3.amazonaws.com/images/766/fitgif-friday-weighted-russian-twist-slider-thumbnail-override-1515520081.gif"></div><div><h3>Russian twists</h3><p>Rotate your torso gently side to side</p></div><div class="count">10 reps</div></div><div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Push-ups" loading="lazy" src="https://media.self.com/photos/59a6e77a912f8b75cea00753/master/w_1600%2Cc_limit/13.gif"></div><div><h3>Push-ups</h3><p>Keep your body aligned; knees-down option</p></div><div class="count">20 reps</div></div><div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Crunches" loading="lazy" src="https://i.pinimg.com/originals/04/f6/55/04f655fb65fb4ddb839c37d09bfffe9a.gif"></div><div><h3>Crunches</h3><p>Lift shoulders gently; avoid pulling your neck</p></div><div class="count">15 reps</div></div><div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Leg lifts" loading="lazy" src="https://media.giphy.com/media/chzDPBVVEynCIYS2H9/giphy.gif"></div><div><h3>Leg lifts</h3><p>Lie on your back and lift legs with control</p></div><div class="count">15 reps</div></div><div class="exercise"><div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Curls" loading="lazy" src="https://media.giphy.com/media/kQSU8kXqbPhLj8ddtK/giphy.gif"></div><div><h3>Curls</h3><p>Bend elbows to lift weights or water bottles</p></div><div class="count">10 reps</div></div>
+  </div>
+  <div class="hiit-note"><strong><a class="hiit-jump-link" href="#hiit-training">HIIT alternative</a>:</strong> Do each exercise for 20 seconds, followed by a 10-second rest. Repeat the full cycle three times.</div>
+</section>
+
+<section class="card day-card rest-day" aria-label="Sunday rest day">
+  <h2>Sunday</h2>
+  <p class="rest-label">Rest day</p>
+</section>
+
+
+<section class="card day-card" id="week-two" aria-label="Week Two workout plan">
   <h2>Week Two</h2>
-  <p class="intro">Add your meals for this week in the spaces below.</p>
-  <div class="meal-grid">
-    <div class="meal"><h3>Monday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+
+  <div class="week-two-day" id="w2mon">
+    <h3>Monday</h3>
+    <p class="day-note">Complete all 8 exercises, then click <strong>Complete Round</strong>. Repeat for 3 rounds.</p>
+    <div class="rounds" aria-label="Choose Monday round">
+      <button class="round active" data-w2mon-round="1" type="button">Round 1</button>
+      <button class="round" data-w2mon-round="2" type="button">Round 2</button>
+      <button class="round" data-w2mon-round="3" type="button">Round 3</button>
     </div>
-    <div class="meal"><h3>Tuesday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    <div class="bar"><div id="w2monProgress"></div></div>
+    <div class="status" id="w2monStatus">Round 1 of 3 · 0 of 3 rounds completed</div>
+    <div class="actions"><button class="primary" id="w2monComplete" type="button">Complete Round 1</button></div>
+    <div class="completion" id="w2monFinish" aria-live="polite"></div>
+    <div class="exercise-list">
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Exercise demonstration: Jumping jacks" loading="lazy" src="https://media.giphy.com/media/ckMk3RKUK29lziaspI/giphy.gif"></div><div><h3>Jumping jacks</h3></div><div class="count">15</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Exercise demonstration: Push-ups" loading="lazy" src="https://media.self.com/photos/59a6e77a912f8b75cea00753/master/w_1600%2Cc_limit/13.gif"></div><div><h3>Push-ups</h3></div><div class="count">15</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Exercise demonstration: Crunches" loading="lazy" src="https://i.pinimg.com/originals/04/f6/55/04f655fb65fb4ddb839c37d09bfffe9a.gif"></div><div><h3>Crunches</h3></div><div class="count">15</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Exercise demonstration: Squats" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div><div><h3>Squats</h3></div><div class="count">30</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Tricep dips demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div><div><h3>Tricep dips</h3></div><div class="count">15</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Running in place demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div><div><h3>Running in place</h3></div><div class="count">25</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Lunges demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div><div><h3>Lunges</h3></div><div class="count">20</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Plank demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div><div><h3>Plank</h3></div><div class="count">10 seconds</div></div>
+
     </div>
-    <div class="meal"><h3>Wednesday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    <div class="hiit-note"><strong><a class="hiit-jump-link" href="#hiit-training">HIIT alternative</a>:</strong> Do each exercise for 30 seconds, followed by a 10-second rest. Repeat the full cycle 3 times.</div>
+  </div>
+
+  <div class="week-two-day">
+    <h3>Tuesday</h3>
+    <p class="day-note">Walk or bike for 25 minutes.</p>
+    <div class="exercise-list">
+      <div class="exercise">
+    <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: brisk walking" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+    <div><h3>Walk</h3><p>Walk at a comfortable, steady pace</p></div>
+    <div class="count">25 min</div>
+  </div>
+      <div class="exercise">
+    <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: cycling on an exercise bike" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+    <div><h3>Bike</h3><p>Or choose cycling at a comfortable pace</p></div>
+    <div class="count">25 min</div>
+  </div>
     </div>
-    <div class="meal"><h3>Thursday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+  </div>
+  <div class="week-two-day rest-day">
+    <h3>Wednesday</h3>
+    <p class="rest-label">Rest day</p>
+  </div>
+
+  <div class="week-two-day" id="w2thu">
+    <h3>Thursday</h3>
+    <p class="day-note">Complete all 8 exercises, then click <strong>Complete Round</strong>. Repeat for 3 rounds.</p>
+    <div class="rounds" aria-label="Choose Thursday round">
+      <button class="round active" data-w2thu-round="1" type="button">Round 1</button>
+      <button class="round" data-w2thu-round="2" type="button">Round 2</button>
+      <button class="round" data-w2thu-round="3" type="button">Round 3</button>
     </div>
-    <div class="meal"><h3>Friday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    <div class="bar"><div id="w2thuProgress"></div></div>
+    <div class="status" id="w2thuStatus">Round 1 of 3 · 0 of 3 rounds completed</div>
+    <div class="actions"><button class="primary" id="w2thuComplete" type="button">Complete Round 1</button></div>
+    <div class="completion" id="w2thuFinish" aria-live="polite"></div>
+    <div class="exercise-list">
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Exercise demonstration: Jumping jacks" loading="lazy" src="https://media.giphy.com/media/ckMk3RKUK29lziaspI/giphy.gif"></div><div><h3>Jumping jacks</h3></div><div class="count">15</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Exercise demonstration: Push-ups" loading="lazy" src="https://media.self.com/photos/59a6e77a912f8b75cea00753/master/w_1600%2Cc_limit/13.gif"></div><div><h3>Push-ups</h3></div><div class="count">15</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Exercise demonstration: Crunches" loading="lazy" src="https://i.pinimg.com/originals/04/f6/55/04f655fb65fb4ddb839c37d09bfffe9a.gif"></div><div><h3>Crunches</h3></div><div class="count">15</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Exercise demonstration: Squats" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div><div><h3>Squats</h3></div><div class="count">30</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Tricep dips demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div><div><h3>Tricep dips</h3></div><div class="count">15</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Running in place demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div><div><h3>Running in place</h3></div><div class="count">25</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Lunges demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div><div><h3>Lunges</h3></div><div class="count">20</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Plank demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div><div><h3>Plank</h3></div><div class="count">10 seconds</div></div>
+
     </div>
-    <div class="meal"><h3>Saturday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+    <div class="hiit-note"><strong><a class="hiit-jump-link" href="#hiit-training">HIIT alternative</a>:</strong> Do each exercise for 30 seconds, followed by a 10-second rest. Repeat the full cycle 3 times.</div>
+  </div>
+
+  <div class="week-two-day">
+    <h3>Friday</h3>
+    <p class="day-note">Walk or bike for 25 minutes.</p>
+    <div class="exercise-list">
+      <div class="exercise">
+    <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: brisk walking" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+    <div><h3>Walk</h3><p>Walk at a comfortable, steady pace</p></div>
+    <div class="count">25 min</div>
+  </div>
+      <div class="exercise">
+    <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: cycling on an exercise bike" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+    <div><h3>Bike</h3><p>Or choose cycling at a comfortable pace</p></div>
+    <div class="count">25 min</div>
+  </div>
     </div>
-    <div class="meal"><h3>Sunday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+  </div>
+  <div class="week-two-day rest-day">
+    <h3>Saturday</h3>
+    <p class="rest-label">Rest day</p>
+  </div>
+
+  <div class="week-two-day" id="w2sun">
+    <h3>Sunday</h3>
+    <p class="day-note">Complete all 8 exercises, then click <strong>Complete Round</strong>. Repeat for 3 rounds.</p>
+    <div class="rounds" aria-label="Choose Sunday round">
+      <button class="round active" data-w2sun-round="1" type="button">Round 1</button>
+      <button class="round" data-w2sun-round="2" type="button">Round 2</button>
+      <button class="round" data-w2sun-round="3" type="button">Round 3</button>
     </div>
+    <div class="bar"><div id="w2sunProgress"></div></div>
+    <div class="status" id="w2sunStatus">Round 1 of 3 · 0 of 3 rounds completed</div>
+    <div class="actions"><button class="primary" id="w2sunComplete" type="button">Complete Round 1</button></div>
+    <div class="completion" id="w2sunFinish" aria-live="polite"></div>
+    <div class="exercise-list">
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Exercise demonstration: Jumping jacks" loading="lazy" src="https://media.giphy.com/media/ckMk3RKUK29lziaspI/giphy.gif"></div><div><h3>Jumping jacks</h3></div><div class="count">15</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Exercise demonstration: Push-ups" loading="lazy" src="https://media.self.com/photos/59a6e77a912f8b75cea00753/master/w_1600%2Cc_limit/13.gif"></div><div><h3>Push-ups</h3></div><div class="count">15</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Exercise demonstration: Crunches" loading="lazy" src="https://i.pinimg.com/originals/04/f6/55/04f655fb65fb4ddb839c37d09bfffe9a.gif"></div><div><h3>Crunches</h3></div><div class="count">15</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Exercise demonstration: Squats" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div><div><h3>Squats</h3></div><div class="count">30</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Tricep dips demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div><div><h3>Tricep dips</h3></div><div class="count">15</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Running in place demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div><div><h3>Running in place</h3></div><div class="count">25</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Lunges demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div><div><h3>Lunges</h3></div><div class="count">20</div></div>
+      <div class="exercise"><div class="demo"><img class="exercise-gif" alt="Plank demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div><div><h3>Plank</h3></div><div class="count">10 seconds</div></div>
+
+    </div>
+    <div class="hiit-note"><strong><a class="hiit-jump-link" href="#hiit-training">HIIT alternative</a>:</strong> Do each exercise for 30 seconds, followed by a 10-second rest. Repeat the full cycle 3 times.</div>
   </div>
 </section>
 
-<section class="card" id="meal-week-three">
+<section class="hiit-training" id="hiit-training" aria-label="HIIT High-Intensity Interval Training workout">
+  <div class="hiit-heading">
+    <p class="hiit-kicker">SPECIAL TRAINING BLOCK</p>
+    <h2>HIIT – High-Intensity Interval Training</h2>
+    <p class="hiit-highlight"><strong>TRAINING</strong></p>
+    <p class="hiit-intro">Complete all 12 exercises in order. When you finish the full circuit, click <strong>Complete Round</strong>. Repeat for 3 rounds.</p>
+  </div>
+  <div class="hiit-round-controls">
+    <div class="hiit-round-buttons" aria-label="Choose HIIT round">
+      <button class="hiit-round active" data-hiit-round="1" type="button">Round 1</button>
+      <button class="hiit-round" data-hiit-round="2" type="button">Round 2</button>
+      <button class="hiit-round" data-hiit-round="3" type="button">Round 3</button>
+    </div>
+    <div class="hiit-progress"><div id="hiitProgress"></div></div>
+    <p class="hiit-status" id="hiitStatus" aria-live="polite">Round 1 of 3 · 0 of 3 rounds completed</p>
+    <button class="hiit-complete" id="hiitComplete" type="button">Complete Round 1</button>
+    <p class="hiit-finish" id="hiitFinish" aria-live="polite"></p>
+  </div>
+  <div class="hiit-exercise-grid">
+    <div class="hiit-exercise">
+          <div class="hiit-demo"><img src="https://images.squarespace-cdn.com/content/v1/5e7d1e2260ba6a2efdaff531/1587334234501-KVAMUA4DW0RIN1H544WD/11%2B-%2BCore%2B-%2BLow%2BPlank.gif" alt="Human exercise GIF demonstration: Plank" loading="lazy"></div>
+          <div class="hiit-exercise-name">Plank</div>
+          <div class="hiit-exercise-number">Exercise 1</div>
+        </div>
+    <div class="hiit-exercise">
+          <div class="hiit-demo"><img src="https://images.squarespace-cdn.com/content/v1/5e7d1e2260ba6a2efdaff531/1587334203860-4JHI1QZP58ZWXGRNTQJ1/9%2B-%2BCore%2B-%2BHigh%2BSide%2BPlank.gif" alt="Human exercise GIF demonstration: Side plank" loading="lazy"></div>
+          <div class="hiit-exercise-name">Side plank</div>
+          <div class="hiit-exercise-number">Exercise 2</div>
+        </div>
+    <div class="hiit-exercise">
+          <div class="hiit-demo"><img src="https://images.squarespace-cdn.com/content/v1/5e7d1e2260ba6a2efdaff531/1587329397675-Z7NK8X5CFY0TK0JIRSSD/Cardio%2BJumping%2BJacks.gif" alt="Human exercise GIF demonstration: Jumping jacks" loading="lazy"></div>
+          <div class="hiit-exercise-name">Jumping jacks</div>
+          <div class="hiit-exercise-number">Exercise 3</div>
+        </div>
+    <div class="hiit-exercise">
+          <div class="hiit-demo"><img src="https://images.squarespace-cdn.com/content/v1/5e7d1e2260ba6a2efdaff531/1587086757632-IRY1VX44RR52XUAD5L76/Lower%2BBody-Forward%2BLunge.GIF" alt="Human exercise GIF demonstration: Lunges" loading="lazy"></div>
+          <div class="hiit-exercise-name">Lunges</div>
+          <div class="hiit-exercise-number">Exercise 4</div>
+        </div>
+    <div class="hiit-exercise">
+          <div class="hiit-demo"><img src="https://images.squarespace-cdn.com/content/v1/5e7d1e2260ba6a2efdaff531/1587329183285-F6QHGSO3NUSXPUNCB404/Cardio%2B-%2BHigh%2BKnees.gif" alt="Human exercise GIF demonstration: Running in one place" loading="lazy"></div>
+          <div class="hiit-exercise-name">Running in one place</div>
+          <div class="hiit-exercise-number">Exercise 5</div>
+        </div>
+    <div class="hiit-exercise">
+          <div class="hiit-demo"><img src="https://media.self.com/photos/59a6e77a912f8b75cea00753/master/w_1600%2Cc_limit/13.gif" alt="Human exercise GIF demonstration: Push-ups" loading="lazy"></div>
+          <div class="hiit-exercise-name">Push-ups</div>
+          <div class="hiit-exercise-number">Exercise 6</div>
+        </div>
+    <div class="hiit-exercise">
+          <div class="hiit-demo"><img src="https://images.squarespace-cdn.com/content/v1/5e7d1e2260ba6a2efdaff531/1587086993743-36UAG143ANDLIHS0QUUF/Lower%2BBody-Squat.GIF" alt="Human exercise GIF demonstration: Squats" loading="lazy"></div>
+          <div class="hiit-exercise-name">Squats</div>
+          <div class="hiit-exercise-number">Exercise 7</div>
+        </div>
+    <div class="hiit-exercise">
+          <div class="hiit-demo"><img src="https://images.squarespace-cdn.com/content/v1/5e7d1e2260ba6a2efdaff531/1587334152617-L63VB4CNK6BH008238G6/5%2B-%2BCore%2B-%2BCrunches.gif" alt="Human exercise GIF demonstration: Crunches" loading="lazy"></div>
+          <div class="hiit-exercise-name">Crunches</div>
+          <div class="hiit-exercise-number">Exercise 8</div>
+        </div>
+    <div class="hiit-exercise">
+          <div class="hiit-demo"><img src="https://images.squarespace-cdn.com/content/v1/5e7d1e2260ba6a2efdaff531/1587334219423-21SX7CDXIITVCY43HCU9/10%2B-%2BCore%2B-%2BLeg%2BRaises.gif" alt="Human exercise GIF demonstration: Leg lifts" loading="lazy"></div>
+          <div class="hiit-exercise-name">Leg lifts</div>
+          <div class="hiit-exercise-number">Exercise 9</div>
+        </div>
+    <div class="hiit-exercise">
+          <div class="hiit-demo"><img src="https://images.squarespace-cdn.com/content/v1/5e7d1e2260ba6a2efdaff531/1587329183285-F6QHGSO3NUSXPUNCB404/Cardio%2B-%2BHigh%2BKnees.gif" alt="Human exercise GIF demonstration: High knees" loading="lazy"></div>
+          <div class="hiit-exercise-name">High knees</div>
+          <div class="hiit-exercise-number">Exercise 10</div>
+        </div>
+    <div class="hiit-exercise">
+          <div class="hiit-demo"><img src="https://media1.tenor.com/m/cEYIOuth_3oAAAAd/jumping-rope-brandon-william.gif" alt="Human exercise GIF demonstration: Jump rope" loading="lazy"></div>
+          <div class="hiit-exercise-name">Jump rope</div>
+          <div class="hiit-exercise-number">Exercise 11</div>
+        </div>
+    <div class="hiit-exercise">
+          <div class="hiit-demo"><img src="https://images.squarespace-cdn.com/content/v1/5e7d1e2260ba6a2efdaff531/1587334130012-9ISQM0TWFZV8HYG8W6O9/4%2B-%2BCore%2B-%2BBridge.gif" alt="Human exercise GIF demonstration: Glute Bridges" loading="lazy"></div>
+          <div class="hiit-exercise-name">Glute Bridges</div>
+          <div class="hiit-exercise-number">Exercise 12</div>
+        </div>
+  </div>
+  <p class="hiit-footnote">Take a short recovery break whenever needed and focus on controlled form.</p>
+</section>
+
+<section class="card day-card" id="week-three" aria-label="Week Three workout plan">
   <h2>Week Three</h2>
-  <p class="intro">Add your meals for this week in the spaces below.</p>
-  <div class="meal-grid">
-    <div class="meal"><h3>Monday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+  <div class="week-three-four-day">
+      <h3>Monday</h3>
+      <p class="day-note">Walk or bike for 30 minutes.</p>
+      <div class="exercise-list">
+      <div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: brisk walking" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Walk</h3></div>
+      <div class="count">30 min</div>
     </div>
-    <div class="meal"><h3>Tuesday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+      <div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: cycling on an exercise bike" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Bike</h3></div>
+      <div class="count">30 min</div>
     </div>
-    <div class="meal"><h3>Wednesday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
     </div>
-    <div class="meal"><h3>Thursday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
     </div>
-    <div class="meal"><h3>Friday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+  <div class="week-three-four-day rest-day-highlight">
+      <h3>Tuesday</h3>
+      <p class="rest-label">Rest day</p>
     </div>
-    <div class="meal"><h3>Saturday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+  <div class="week-three-four-day" id="w3wed">
+      <h3>Wednesday</h3>
+      <p class="day-note">Complete all 5 exercises, then click <strong>Complete Round</strong>. Repeat for 3 rounds.</p>
+      <div class="rounds" aria-label="Choose w3wed round"><button class="round active" data-round="w3wed" data-round-number="1" type="button">Round 1</button><button class="round" data-round="w3wed" data-round-number="2" type="button">Round 2</button><button class="round" data-round="w3wed" data-round-number="3" type="button">Round 3</button></div>
+    <div class="bar"><div id="w3wedProgress"></div></div>
+    <div class="status" id="w3wedStatus">Round 1 of 3 · 0 of 3 rounds completed</div>
+    <div class="actions"><button class="primary" id="w3wedComplete" type="button">Complete Round 1</button></div>
+    <div class="completion" id="w3wedFinish" aria-live="polite"></div>
+    <div class="exercise-list"><div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Human exercise GIF demonstration: High knees" loading="lazy" src="https://images.squarespace-cdn.com/content/v1/5e7d1e2260ba6a2efdaff531/1587329183285-F6QHGSO3NUSXPUNCB404/Cardio%2B-%2BHigh%2BKnees.gif"></div>
+      <div><h3>High knees</h3></div>
+      <div class="count">20</div>
     </div>
-    <div class="meal"><h3>Sunday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Russian twists" loading="lazy" src="https://hips.hearstapps.com/hmg-prod.s3.amazonaws.com/images/766/fitgif-friday-weighted-russian-twist-slider-thumbnail-override-1515520081.gif"></div>
+      <div><h3>Russian twists</h3></div>
+      <div class="count">20</div>
     </div>
-  </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Squats" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div>
+      <div><h3>Squats</h3></div>
+      <div class="count">20</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Human exercise GIF demonstration: Up-down plank" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Up-down planks</h3></div>
+      <div class="count">20</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Burpees" loading="lazy" src="https://media.self.com/photos/5943fddc4e4e9b6122499b42/master/w_1600%2Cc_limit/burpees6.gif"></div>
+      <div><h3>Burpees</h3></div>
+      <div class="count">20</div>
+    </div></div>
+    <div class="hiit-note"><strong><a class="hiit-jump-link" href="#hiit-training">HIIT alternative</a>:</strong> Do each exercise for 35 seconds, followed by a short 10-second rest between exercises.</div>
+    </div>
+  <div class="week-three-four-day">
+      <h3>Thursday</h3>
+      <p class="day-note">Walk or bike for 30 minutes.</p>
+      <div class="exercise-list">
+      <div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: brisk walking" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Walk</h3></div>
+      <div class="count">30 min</div>
+    </div>
+      <div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: cycling on an exercise bike" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Bike</h3></div>
+      <div class="count">30 min</div>
+    </div>
+    </div>
+    </div>
+  <div class="week-three-four-day rest-day-highlight">
+      <h3>Friday</h3>
+      <p class="rest-label">Rest day</p>
+    </div>
+  <div class="week-three-four-day" id="w3sat">
+      <h3>Saturday</h3>
+      <p class="day-note">Complete all 5 exercises, then click <strong>Complete Round</strong>. Repeat for 3 rounds.</p>
+      <div class="rounds" aria-label="Choose w3sat round"><button class="round active" data-round="w3sat" data-round-number="1" type="button">Round 1</button><button class="round" data-round="w3sat" data-round-number="2" type="button">Round 2</button><button class="round" data-round="w3sat" data-round-number="3" type="button">Round 3</button></div>
+    <div class="bar"><div id="w3satProgress"></div></div>
+    <div class="status" id="w3satStatus">Round 1 of 3 · 0 of 3 rounds completed</div>
+    <div class="actions"><button class="primary" id="w3satComplete" type="button">Complete Round 1</button></div>
+    <div class="completion" id="w3satFinish" aria-live="polite"></div>
+    <div class="exercise-list"><div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Human exercise GIF demonstration: High knees" loading="lazy" src="https://images.squarespace-cdn.com/content/v1/5e7d1e2260ba6a2efdaff531/1587329183285-F6QHGSO3NUSXPUNCB404/Cardio%2B-%2BHigh%2BKnees.gif"></div>
+      <div><h3>High knees</h3></div>
+      <div class="count">20</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Russian twists" loading="lazy" src="https://hips.hearstapps.com/hmg-prod.s3.amazonaws.com/images/766/fitgif-friday-weighted-russian-twist-slider-thumbnail-override-1515520081.gif"></div>
+      <div><h3>Russian twists</h3></div>
+      <div class="count">20</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Squats" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div>
+      <div><h3>Squats</h3></div>
+      <div class="count">20</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Human exercise GIF demonstration: Up-down plank" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Up-down planks</h3></div>
+      <div class="count">20</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Burpees" loading="lazy" src="https://media.self.com/photos/5943fddc4e4e9b6122499b42/master/w_1600%2Cc_limit/burpees6.gif"></div>
+      <div><h3>Burpees</h3></div>
+      <div class="count">20</div>
+    </div></div>
+    <div class="hiit-note"><strong><a class="hiit-jump-link" href="#hiit-training">HIIT alternative</a>:</strong> Do each exercise for 35 seconds, followed by a short 10-second rest between exercises.</div>
+    </div>
+  <div class="week-three-four-day">
+      <h3>Sunday</h3>
+      <p class="day-note">Walk or bike for 30 minutes.</p>
+      <div class="exercise-list">
+      <div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: brisk walking" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Walk</h3></div>
+      <div class="count">30 min</div>
+    </div>
+      <div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: cycling on an exercise bike" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Bike</h3></div>
+      <div class="count">30 min</div>
+    </div>
+    </div>
+    </div>
 </section>
 
-<section class="card" id="meal-week-four">
+
+<section class="card day-card" id="week-four" aria-label="Week Four workout plan">
   <h2>Week Four</h2>
-  <p class="intro">Add your meals for this week in the spaces below.</p>
-  <div class="meal-grid">
-    <div class="meal"><h3>Monday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+  <div class="week-three-four-day rest-day-highlight">
+      <h3>Monday</h3>
+      <p class="rest-label">Rest day</p>
     </div>
-    <div class="meal"><h3>Tuesday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+  <div class="week-three-four-day" id="w4tue">
+      <h3>Tuesday</h3>
+      <p class="day-note">Complete all 8 exercises, then click <strong>Complete Round</strong>. Repeat for 3 rounds.</p>
+      <div class="rounds" aria-label="Choose w4tue round"><button class="round active" data-round="w4tue" data-round-number="1" type="button">Round 1</button><button class="round" data-round="w4tue" data-round-number="2" type="button">Round 2</button><button class="round" data-round="w4tue" data-round-number="3" type="button">Round 3</button></div>
+    <div class="bar"><div id="w4tueProgress"></div></div>
+    <div class="status" id="w4tueStatus">Round 1 of 3 · 0 of 3 rounds completed</div>
+    <div class="actions"><button class="primary" id="w4tueComplete" type="button">Complete Round 1</button></div>
+    <div class="completion" id="w4tueFinish" aria-live="polite"></div>
+    <div class="exercise-list"><div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Push-ups" loading="lazy" src="https://media.self.com/photos/59a6e77a912f8b75cea00753/master/w_1600%2Cc_limit/13.gif"></div>
+      <div><h3>Push-ups</h3></div>
+      <div class="count">15</div>
     </div>
-    <div class="meal"><h3>Wednesday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Squats" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div>
+      <div><h3>Squats</h3></div>
+      <div class="count">20</div>
     </div>
-    <div class="meal"><h3>Thursday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Lunges demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Lunges</h3></div>
+      <div class="count">10</div>
     </div>
-    <div class="meal"><h3>Friday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Human exercise GIF demonstration: Butt kicks" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Butt kicks</h3></div>
+      <div class="count">25</div>
     </div>
-    <div class="meal"><h3>Saturday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Crunches" loading="lazy" src="https://i.pinimg.com/originals/04/f6/55/04f655fb65fb4ddb839c37d09bfffe9a.gif"></div>
+      <div><h3>Crunches</h3></div>
+      <div class="count">25</div>
     </div>
-    <div class="meal"><h3>Sunday</h3>
-      <p>Breakfast: To be added</p><p>Lunch: To be added</p><p>Dinner: To be added</p><p>Snacks: To be added</p>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Jumping jacks" loading="lazy" src="https://media.giphy.com/media/ckMk3RKUK29lziaspI/giphy.gif"></div>
+      <div><h3>Jumping jacks</h3></div>
+      <div class="count">30</div>
     </div>
-  </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Crunches" loading="lazy" src="https://i.pinimg.com/originals/04/f6/55/04f655fb65fb4ddb839c37d09bfffe9a.gif"></div>
+      <div><h3>Crunches</h3></div>
+      <div class="count">20</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Human exercise GIF demonstration: Reverse lunges" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Reverse lunges</h3></div>
+      <div class="count">20</div>
+    </div></div>
+    <div class="hiit-note"><strong><a class="hiit-jump-link" href="#hiit-training">HIIT alternative</a>:</strong> Do each exercise for 30 seconds, followed by a short 5-second rest between exercises.</div>
+    </div>
+  <div class="week-three-four-day">
+      <h3>Wednesday</h3>
+      <p class="day-note">Walk or bike for 35 minutes.</p>
+      <div class="exercise-list">
+      <div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: brisk walking" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Walk</h3></div>
+      <div class="count">35 min</div>
+    </div>
+      <div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: cycling on an exercise bike" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Bike</h3></div>
+      <div class="count">35 min</div>
+    </div>
+    </div>
+    </div>
+  <div class="week-three-four-day rest-day-highlight">
+      <h3>Thursday</h3>
+      <p class="rest-label">Rest day</p>
+    </div>
+  <div class="week-three-four-day" id="w4fri">
+      <h3>Friday</h3>
+      <p class="day-note">Complete all 8 exercises, then click <strong>Complete Round</strong>. Repeat for 3 rounds.</p>
+      <div class="rounds" aria-label="Choose w4fri round"><button class="round active" data-round="w4fri" data-round-number="1" type="button">Round 1</button><button class="round" data-round="w4fri" data-round-number="2" type="button">Round 2</button><button class="round" data-round="w4fri" data-round-number="3" type="button">Round 3</button></div>
+    <div class="bar"><div id="w4friProgress"></div></div>
+    <div class="status" id="w4friStatus">Round 1 of 3 · 0 of 3 rounds completed</div>
+    <div class="actions"><button class="primary" id="w4friComplete" type="button">Complete Round 1</button></div>
+    <div class="completion" id="w4friFinish" aria-live="polite"></div>
+    <div class="exercise-list"><div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Push-ups" loading="lazy" src="https://media.self.com/photos/59a6e77a912f8b75cea00753/master/w_1600%2Cc_limit/13.gif"></div>
+      <div><h3>Push-ups</h3></div>
+      <div class="count">15</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Squats" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div>
+      <div><h3>Squats</h3></div>
+      <div class="count">20</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Lunges demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Lunges</h3></div>
+      <div class="count">10</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Human exercise GIF demonstration: Butt kicks" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Butt kicks</h3></div>
+      <div class="count">25</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Crunches" loading="lazy" src="https://i.pinimg.com/originals/04/f6/55/04f655fb65fb4ddb839c37d09bfffe9a.gif"></div>
+      <div><h3>Crunches</h3></div>
+      <div class="count">25</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Jumping jacks" loading="lazy" src="https://media.giphy.com/media/ckMk3RKUK29lziaspI/giphy.gif"></div>
+      <div><h3>Jumping jacks</h3></div>
+      <div class="count">30</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Crunches" loading="lazy" src="https://i.pinimg.com/originals/04/f6/55/04f655fb65fb4ddb839c37d09bfffe9a.gif"></div>
+      <div><h3>Crunches</h3></div>
+      <div class="count">20</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Human exercise GIF demonstration: Reverse lunges" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Reverse lunges</h3></div>
+      <div class="count">20</div>
+    </div></div>
+    <div class="hiit-note"><strong><a class="hiit-jump-link" href="#hiit-training">HIIT alternative</a>:</strong> Do each exercise for 30 seconds, followed by a short 5-second rest between exercises.</div>
+    </div>
+  <div class="week-three-four-day">
+      <h3>Saturday</h3>
+      <p class="day-note">Walk or bike for 35 minutes.</p>
+      <div class="exercise-list">
+      <div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: brisk walking" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Walk</h3></div>
+      <div class="count">35 min</div>
+    </div>
+      <div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: cycling on an exercise bike" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Bike</h3></div>
+      <div class="count">35 min</div>
+    </div>
+    </div>
+    </div>
+  <div class="week-three-four-day" id="w4sun">
+      <h3>Sunday</h3>
+      <p class="day-note">Complete all 8 exercises, then click <strong>Complete Round</strong>. Repeat for 3 rounds.</p>
+      <div class="rounds" aria-label="Choose w4sun round"><button class="round active" data-round="w4sun" data-round-number="1" type="button">Round 1</button><button class="round" data-round="w4sun" data-round-number="2" type="button">Round 2</button><button class="round" data-round="w4sun" data-round-number="3" type="button">Round 3</button></div>
+    <div class="bar"><div id="w4sunProgress"></div></div>
+    <div class="status" id="w4sunStatus">Round 1 of 3 · 0 of 3 rounds completed</div>
+    <div class="actions"><button class="primary" id="w4sunComplete" type="button">Complete Round 1</button></div>
+    <div class="completion" id="w4sunFinish" aria-live="polite"></div>
+    <div class="exercise-list"><div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Push-ups" loading="lazy" src="https://media.self.com/photos/59a6e77a912f8b75cea00753/master/w_1600%2Cc_limit/13.gif"></div>
+      <div><h3>Push-ups</h3></div>
+      <div class="count">15</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Squats" loading="lazy" src="https://media.self.com/photos/59c81783bdd6c02d85791296/master/w_1600%2Cc_limit/Fitness_08.gif"></div>
+      <div><h3>Squats</h3></div>
+      <div class="count">20</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Lunges demonstration" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Lunges</h3></div>
+      <div class="count">10</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Human exercise GIF demonstration: Butt kicks" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Butt kicks</h3></div>
+      <div class="count">25</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Crunches" loading="lazy" src="https://i.pinimg.com/originals/04/f6/55/04f655fb65fb4ddb839c37d09bfffe9a.gif"></div>
+      <div><h3>Crunches</h3></div>
+      <div class="count">25</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Jumping jacks" loading="lazy" src="https://media.giphy.com/media/ckMk3RKUK29lziaspI/giphy.gif"></div>
+      <div><h3>Jumping jacks</h3></div>
+      <div class="count">30</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Real-person GIF demonstration: Crunches" loading="lazy" src="https://i.pinimg.com/originals/04/f6/55/04f655fb65fb4ddb839c37d09bfffe9a.gif"></div>
+      <div><h3>Crunches</h3></div>
+      <div class="count">20</div>
+    </div>
+<div class="exercise">
+      <div class="demo"><img class="exercise-gif" alt="Human exercise GIF demonstration: Reverse lunges" loading="lazy" src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Man_on_an_Exercise_Bike_GIF_Animation_Loop.gif"></div>
+      <div><h3>Reverse lunges</h3></div>
+      <div class="count">20</div>
+    </div></div>
+    <div class="hiit-note"><strong><a class="hiit-jump-link" href="#hiit-training">HIIT alternative</a>:</strong> Do each exercise for 30 seconds, followed by a short 5-second rest between exercises.</div>
+    </div>
 </section>
 
 
-<section class="card" id="dairy-coconut">
-  <h2>Dairy &amp; coconut category</h2>
-  <p class="intro">Food options, suggested daily intake, nutritional category and their benefits.</p>
-  <div style="overflow-x:auto;margin-top:16px">
-    <table style="width:100%;border-collapse:collapse;min-width:720px;font-size:14px">
-      <thead>
-        <tr style="background:#edf2ff;color:#172554;text-align:left">
-          <th style="padding:12px;border:1px solid #dbe3f0">Food name</th>
-          <th style="padding:12px;border:1px solid #dbe3f0">Daily intake</th>
-          <th style="padding:12px;border:1px solid #dbe3f0">Nutritional category</th>
-          <th style="padding:12px;border:1px solid #dbe3f0">Reason / Benefits</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td style="padding:12px;border:1px solid #dbe3f0">Plain Greek yoghurt</td>
-          <td style="padding:12px;border:1px solid #dbe3f0">100–150 g</td>
-          <td style="padding:12px;border:1px solid #dbe3f0">Protein, calcium</td>
-          <td style="padding:12px;border:1px solid #dbe3f0">Supports protein intake, bone health and gut health (if live cultures are present).</td>
-        </tr>
-        <tr style="background:#fbfdff">
-          <td style="padding:12px;border:1px solid #dbe3f0">Homemade curd (dahi)</td>
-          <td style="padding:12px;border:1px solid #dbe3f0">100–150 g</td>
-          <td style="padding:12px;border:1px solid #dbe3f0">Protein, calcium, probiotics</td>
-          <td style="padding:12px;border:1px solid #dbe3f0">Supports digestion and provides beneficial live cultures.</td>
-        </tr>
-        <tr>
-          <td style="padding:12px;border:1px solid #dbe3f0">Coconut milk</td>
-          <td style="padding:12px;border:1px solid #dbe3f0">50–100 ml</td>
-          <td style="padding:12px;border:1px solid #dbe3f0">Healthy fats</td>
-          <td style="padding:12px;border:1px solid #dbe3f0">Contains fats, including saturated fats. Low in protein.</td>
-        </tr>
-        <tr style="background:#fbfdff">
-          <td style="padding:12px;border:1px solid #dbe3f0">Raw coconut</td>
-          <td style="padding:12px;border:1px solid #dbe3f0">15–20 g</td>
-          <td style="padding:12px;border:1px solid #dbe3f0">Healthy fats, fibre</td>
-          <td style="padding:12px;border:1px solid #dbe3f0">Provides dietary fibre, manganese and copper.</td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-<p class="note">This page is a meal-planning template. The actual meals and quantities can be filled in once you share your food preferences, dietary requirements and budget.</p>
-<footer>Daily Fitness &amp; Wellness</footer>
+
+
+<footer>Exercise demonstrations are real-person GIFs. The mountain-climber GIF is your uploaded example, slowed down. Other GIFs stream from their original websites, so an internet connection is needed. Move at a comfortable pace and stop if you feel dizzy, faint or unwell.</footer>
 </main>
-</body>
-</html>
+<script>
+(()=>{let remaining=60,initial=60,interval=null,round=1,completed=[false,false,false];const $=id=>document.getElementById(id);
+function render(){ $('clock').textContent=String(Math.floor(remaining/60)).padStart(2,'0')+':'+String(remaining%60).padStart(2,'0');}
+function stop(){if(interval!==null){clearInterval(interval);interval=null;}}
+function read(){let m=Math.max(0,Math.min(999,Number($('mins').value)||0)),s=Math.max(0,Math.min(59,Number($('secs').value)||0));return m*60+s;}
+function sync(){stop();remaining=read();initial=remaining;render();$('start').textContent='▶ Start';$('status').textContent='Timer ready.';}
+$('mins').addEventListener('change',sync);$('secs').addEventListener('change',sync);
+$('start').addEventListener('click',()=>{if(interval!==null){stop();$('start').textContent='▶ Resume';$('status').textContent='Paused';return;}if(remaining===0){remaining=read();initial=remaining;}if(remaining===0)return;$('start').textContent='Ⅱ Pause';$('status').textContent='Timer running';interval=setInterval(()=>{remaining=Math.max(0,remaining-1);render();if(remaining===0){stop();$('start').textContent='▶ Start';$('status').textContent="Time's up!";try{let c=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{let o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=880;g.gain.value=.15;o.start(c.currentTime+t);o.stop(c.currentTime+t+.22);});}catch(e){}}},1000);});
+$('reset').addEventListener('click',sync);
+function setRound(n){round=n;document.querySelectorAll('.round').forEach(b=>b.classList.toggle('active',Number(b.dataset.round)===round));$('roundStatus').textContent=`Round ${round} of 3 · ${completed.filter(Boolean).length} of 3 rounds completed`; $('complete').textContent='Complete round '+round;}
+document.querySelectorAll('.round').forEach(b=>b.addEventListener('click',()=>setRound(Number(b.dataset.round))));
+$('complete').addEventListener('click',()=>{completed[round-1]=true;$('progress').style.width=(completed.filter(Boolean).length/3*100)+'%';if(completed.every(Boolean)){$('roundStatus').textContent='All 3 rounds completed';$('complete').disabled=true;$('finish').textContent='You completed all three rounds!';}else setRound(completed.findIndex(x=>!x)+1);});
+
+// Wednesday has its own independent three-round tracker, matching Monday.
+let wedRound=1,wedCompleted=[false,false,false];
+const wedButtons=document.querySelectorAll('[data-wed-round]');
+function setWednesdayRound(n){
+  wedRound=n;
+  wedButtons.forEach(b=>b.classList.toggle('active',Number(b.dataset.wedRound)===wedRound));
+  $('wedRoundStatus').textContent=`Round ${wedRound} of 3 · ${wedCompleted.filter(Boolean).length} of 3 rounds completed`;
+  $('wedComplete').textContent='Complete round '+wedRound;
+}
+wedButtons.forEach(b=>b.addEventListener('click',()=>setWednesdayRound(Number(b.dataset.wedRound))));
+$('wedComplete').addEventListener('click',()=>{
+  wedCompleted[wedRound-1]=true;
+  $('wedProgress').style.width=(wedCompleted.filter(Boolean).length/3*100)+'%';
+  if(wedCompleted.every(Boolean)){
+    $('wedRoundStatus').textContent='All 3 rounds completed';
+    $('wedComplete').disabled=true;
+    $('wedFinish').textContent='You completed all three Wednesday rounds!';
+  } else {
+    setWednesdayRound(wedCompleted.findIndex(x=>!x)+1);
+  }
+});
+
+
+// Saturday has its own independent three-round tracker.
+let satRound=1,satCompleted=[false,false,false];
+const satButtons=document.querySelectorAll('[data-sat-round]');
+function setSaturdayRound(n){
+  satRound=n;
+  satButtons.forEach(b=>b.classList.toggle('active',Number(b.dataset.satRound)===satRound));
+  $('satRoundStatus').textContent=`Round ${satRound} of 3 · ${satCompleted.filter(Boolean).length} of 3 rounds completed`;
+  $('satComplete').textContent='Complete round '+satRound;
+}
+satButtons.forEach(b=>b.addEventListener('click',()=>setSaturdayRound(Number(b.dataset.satRound))));
+$('satComplete').addEventListener('click',()=>{
+  satCompleted[satRound-1]=true;
+  $('satProgress').style.width=(satCompleted.filter(Boolean).length/3*100)+'%';
+  if(satCompleted.every(Boolean)){
+    $('satRoundStatus').textContent='All 3 rounds completed';
+    $('satComplete').disabled=true;
+    $('satFinish').textContent='You completed all three Saturday rounds!';
+  } else {
+    setSaturdayRound(satCompleted.findIndex(x=>!x)+1);
+  }
+});
+
+})();
+</script>
+<script>/* Week Two independent round trackers */
+
+(()=>{
+  let round=1;
+  const completed=[false,false,false];
+  const buttons=document.querySelectorAll('[data-w2mon-round]');
+  const status=document.getElementById('w2monStatus');
+  const complete=document.getElementById('w2monComplete');
+  const progress=document.getElementById('w2monProgress');
+  const finish=document.getElementById('w2monFinish');
+  const setRound=n=>{
+    round=n;
+    buttons.forEach(b=>b.classList.toggle('active',Number(b.dataset.w2monRound)===round));
+    status.textContent=`Round ${round} of 3 · ${completed.filter(Boolean).length} of 3 rounds completed`;
+    complete.textContent='Complete Round '+round;
+  };
+  buttons.forEach(b=>b.addEventListener('click',()=>setRound(Number(b.dataset.w2monRound))));
+  complete.addEventListener('click',()=>{
+    completed[round-1]=true;
+    progress.style.width=(completed.filter(Boolean).length/3*100)+'%';
+    if(completed.every(Boolean)){
+      status.textContent='All 3 rounds completed';
+      complete.disabled=true;
+      finish.textContent='You completed all three Week Two Monday rounds!';
+    } else {
+      setRound(completed.findIndex(x=>!x)+1);
+    }
+  });
+})();
+
+
+(()=>{
+  let round=1;
+  const completed=[false,false,false];
+  const buttons=document.querySelectorAll('[data-w2thu-round]');
+  const status=document.getElementById('w2thuStatus');
+  const complete=document.getElementById('w2thuComplete');
+  const progress=document.getElementById('w2thuProgress');
+  const finish=document.getElementById('w2thuFinish');
+  const setRound=n=>{
+    round=n;
+    buttons.forEach(b=>b.classList.toggle('active',Number(b.dataset.w2thuRound)===round));
+    status.textContent=`Round ${round} of 3 · ${completed.filter(Boolean).length} of 3 rounds completed`;
+    complete.textContent='Complete Round '+round;
+  };
+  buttons.forEach(b=>b.addEventListener('click',()=>setRound(Number(b.dataset.w2thuRound))));
+  complete.addEventListener('click',()=>{
+    completed[round-1]=true;
+    progress.style.width=(completed.filter(Boolean).length/3*100)+'%';
+    if(completed.every(Boolean)){
+      status.textContent='All 3 rounds completed';
+      complete.disabled=true;
+      finish.textContent='You completed all three Week Two Thursday rounds!';
+    } else {
+      setRound(completed.findIndex(x=>!x)+1);
+    }
+  });
+})();
+
+
+(()=>{
+  let round=1;
+  const completed=[false,false,false];
+  const buttons=document.querySelectorAll('[data-w2sun-round]');
+  const status=document.getElementById('w2sunStatus');
+  const complete=document.getElementById('w2sunComplete');
+  const progress=document.getElementById('w2sunProgress');
+  const finish=document.getElementById('w2sunFinish');
+  const setRound=n=>{
+    round=n;
+    buttons.forEach(b=>b.classList.toggle('active',Number(b.dataset.w2sunRound)===round));
+    status.textContent=`Round ${round} of 3 · ${completed.filter(Boolean).length} of 3 rounds completed`;
+    complete.textContent='Complete Round '+round;
+  };
+  buttons.forEach(b=>b.addEventListener('click',()=>setRound(Number(b.dataset.w2sunRound))));
+  complete.addEventListener('click',()=>{
+    completed[round-1]=true;
+    progress.style.width=(completed.filter(Boolean).length/3*100)+'%';
+    if(completed.every(Boolean)){
+      status.textContent='All 3 rounds completed';
+      complete.disabled=true;
+      finish.textContent='You completed all three Week Two Sunday rounds!';
+    } else {
+      setRound(completed.findIndex(x=>!x)+1);
+    }
+  });
+})();
+
+</script>
+
+<script>
+(()=>{
+  const buttons=document.querySelectorAll('[data-hiit-round]');
+  const complete=document.getElementById('hiitComplete');
+  const progress=document.getElementById('hiitProgress');
+  const status=document.getElementById('hiitStatus');
+  const finish=document.getElementById('hiitFinish');
+  if(!buttons.length||!complete||!progress||!status||!finish)return;
+  let round=1;
+  const completed=[false,false,false];
+  const setRound=n=>{
+    round=n;
+    buttons.forEach(b=>b.classList.toggle('active',Number(b.dataset.hiitRound)===round));
+    status.textContent=`Round ${round} of 3 · ${completed.filter(Boolean).length} of 3 rounds completed`;
+    complete.textContent='Complete Round '+round;
+  };
+  buttons.forEach(b=>b.addEventListener('click',()=>setRound(Number(b.dataset.hiitRound))));
+  complete.addEventListener('click',()=>{
+    completed[round-1]=true;
+    progress.style.width=(completed.filter(Boolean).length/3*100)+'%';
+    if(completed.every(Boolean)){
+      status.textContent='All 3 rounds completed';
+      complete.disabled=true;
+      finish.textContent='You completed all three HIIT rounds!';
+    }else{
+      setRound(completed.findIndex(x=>!x)+1);
+    }
+  });
+})();
+</script>
+
+
+<script>
+(()=>{
+  document.querySelectorAll('[data-round-number="1"]').forEach(firstButton=>{
+    const id=firstButton.dataset.round;
+    const buttons=document.querySelectorAll(`[data-round="${id}"]`);
+    const complete=document.getElementById(id+'Complete');
+    const progress=document.getElementById(id+'Progress');
+    const status=document.getElementById(id+'Status');
+    const finish=document.getElementById(id+'Finish');
+    if(!complete||!progress||!status||!finish)return;
+    let round=1;
+    const completed=[false,false,false];
+    const setRound=n=>{
+      round=n;
+      buttons.forEach(b=>b.classList.toggle('active',Number(b.dataset.roundNumber)===round));
+      status.textContent=`Round ${round} of 3 · ${completed.filter(Boolean).length} of 3 rounds completed`;
+      complete.textContent='Complete Round '+round;
+    };
+    buttons.forEach(b=>b.addEventListener('click',()=>setRound(Number(b.dataset.roundNumber))));
+    complete.addEventListener('click',()=>{
+      completed[round-1]=true;
+      progress.style.width=(completed.filter(Boolean).length/3*100)+'%';
+      if(completed.every(Boolean)){
+        status.textContent='All 3 rounds completed';
+        complete.disabled=true;
+        finish.textContent='You completed all three rounds!';
+      }else{
+        setRound(completed.findIndex(x=>!x)+1);
+      }
+    });
+  });
+})();
+</script>
+
+</body></html>
