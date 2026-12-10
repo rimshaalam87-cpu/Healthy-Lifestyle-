@@ -37,6 +37,15 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 .rounds-reference { margin: 8px 0 14px; }
 .rounds-reference-image { display: block; width: 100%; height: auto; border-radius: 12px; }
 
+
+/* HIIT 30-second interval timer */
+.hiit-timer{max-width:420px;margin:0 auto 24px;padding:18px;background:#26376a;border:1px solid #6474a8;border-radius:16px;text-align:center}
+.hiit-timer-label{color:#e0e7ff;font-weight:700;margin:0 0 8px}
+.hiit-timer-display{font-size:clamp(42px,8vw,60px);font-weight:900;line-height:1.1;color:#fbbf24;font-variant-numeric:tabular-nums;margin:8px 0 14px}
+.hiit-timer-buttons{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.hiit-timer-buttons button{border:0;border-radius:999px;padding:10px 20px;font-weight:800;cursor:pointer}
+.hiit-timer-start{background:#fbbf24;color:#422006}.hiit-timer-reset{background:#e0e7ff;color:#24315f}
+.hiit-timer-message{min-height:20px;color:#c7d2fe;font-size:13px;margin:10px 0 0}
 </style>
 
 <style>
@@ -367,6 +376,16 @@ html{scroll-behavior:smooth;scroll-padding-top:90px}
     <p class="hiit-status" id="hiitStatus" aria-live="polite">Round 1 of 3 · 0 of 3 rounds completed</p>
     <button class="hiit-complete" id="hiitComplete" type="button">Complete Round 1</button>
     <p class="hiit-finish" id="hiitFinish" aria-live="polite"></p>
+  </div>
+
+  <div class="hiit-timer" id="hiitTimer" aria-label="30-second HIIT timer">
+    <p class="hiit-timer-label">30-SECOND INTERVAL TIMER</p>
+    <div class="hiit-timer-display" id="hiitTimerDisplay" role="timer" aria-live="off">00:30</div>
+    <div class="hiit-timer-buttons">
+      <button class="hiit-timer-start" id="hiitTimerStart" type="button">Start</button>
+      <button class="hiit-timer-reset" id="hiitTimerReset" type="button">Reset</button>
+    </div>
+    <p class="hiit-timer-message" id="hiitTimerMessage" aria-live="polite">Ready when you are.</p>
   </div>
   <div class="hiit-exercise-grid">
     <div class="hiit-exercise">
@@ -979,4 +998,34 @@ $('satComplete').addEventListener('click',()=>{
 })();
 </script>
 
+
+<script>
+(()=>{
+  const display=document.getElementById('hiitTimerDisplay');
+  const start=document.getElementById('hiitTimerStart');
+  const reset=document.getElementById('hiitTimerReset');
+  const message=document.getElementById('hiitTimerMessage');
+  if(!display||!start||!reset||!message)return;
+  let remaining=30;
+  let interval=null;
+  const render=()=>{display.textContent='00:'+String(remaining).padStart(2,'0');};
+  const stop=()=>{if(interval!==null){clearInterval(interval);interval=null;}};
+  start.addEventListener('click',()=>{
+    if(interval!==null)return;
+    if(remaining===0){remaining=30;render();}
+    start.textContent='Pause';
+    message.textContent='Timer running — keep a controlled pace.';
+    interval=setInterval(()=>{
+      remaining=Math.max(0,remaining-1);render();
+      if(remaining===0){stop();start.textContent='Start again';message.textContent='Interval complete! Take a recovery break if needed.';}
+    },1000);
+  });
+  start.addEventListener('click',()=>{
+    if(interval!==null&&start.textContent==='Pause'){
+      stop();start.textContent='Resume';message.textContent='Timer paused.';
+    }
+  });
+  reset.addEventListener('click',()=>{stop();remaining=30;render();start.textContent='Start';message.textContent='Ready when you are.';});
+})();
+</script>
 </body></html>
