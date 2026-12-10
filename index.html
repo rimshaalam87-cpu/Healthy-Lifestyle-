@@ -1011,19 +1011,13 @@ $('satComplete').addEventListener('click',()=>{
   const render=()=>{display.textContent='00:'+String(remaining).padStart(2,'0');};
   const stop=()=>{if(interval!==null){clearInterval(interval);interval=null;}};
   start.addEventListener('click',()=>{
-    if(interval!==null)return;
+    if(interval!==null){stop();start.textContent='Resume';message.textContent='Timer paused.';return;}
     if(remaining===0){remaining=30;render();}
-    start.textContent='Pause';
-    message.textContent='Timer running — keep a controlled pace.';
+    start.textContent='Pause';message.textContent='Timer running — keep a controlled pace.';
     interval=setInterval(()=>{
       remaining=Math.max(0,remaining-1);render();
       if(remaining===0){stop();start.textContent='Start again';message.textContent='Interval complete! Take a recovery break if needed.';}
     },1000);
-  });
-  start.addEventListener('click',()=>{
-    if(interval!==null&&start.textContent==='Pause'){
-      stop();start.textContent='Resume';message.textContent='Timer paused.';
-    }
   });
   reset.addEventListener('click',()=>{stop();remaining=30;render();start.textContent='Start';message.textContent='Ready when you are.';});
 })();
